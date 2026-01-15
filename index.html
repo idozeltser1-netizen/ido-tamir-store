@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>עידו ותמיר™ store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f2f2f2;
+      color: #111;
+    }
+    header {
+      background: #0b2a55;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+      font-weight: bold;
+    }
+    .lang-switcher button {
+      margin-inline-start: 6px;
+      padding: 6px 10px;
+      border: none;
+      background: #fff;
+      color: #0b2a55;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .lang-switcher button.active {
+      background: #ffcc00;
+      color: #000;
+    }
+    .categories {
+      background: #ffffff;
+      border-bottom: 1px solid #d0d0d0;
+      padding: 10px 24px;
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .categories a {
+      text-decoration: none;
+      color: #0b2a55;
+      font-weight: bold;
+    }
+    .categories a.active {
+      border-bottom: 2px solid #0b2a55;
+      padding-bottom: 2px;
+    }
+    main {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .product {
+      background: #fff;
+      border: 1px solid #d0d0d0;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+      padding: 16px;
+      align-items: center;
+    }
+    .product img {
+      width: 160px;
+      height: auto;
+      display: block;
+    }
+    .img-wrap {
+      position: relative;
+      width: 160px;
+    }
+    .img-label {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(11,42,85,0.85);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 6px;
+      font-weight: bold;
+    }
+    .product h2 {
+      font-size: 18px;
+      margin: 0;
+    }
+    .spec {
+      font-size: 13px;
+      color: #555;
+      margin: 4px 0 6px 0;
+    }
+    .desc {
+      font-size: 13px;
+      color: #333;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .status {
+      color: #c40000;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .buy-btn {
+      padding: 10px;
+      background: #e0e0e0;
+      color: #777;
+      border: none;
+      cursor: not-allowed;
+      font-size: 14px;
+      width: fit-content;
+    }
+    footer {
+      background: #fff;
+      border-top: 1px solid #ddd;
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #555;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">עידו ותמיר™ store</h1>
+    <div class="lang-switcher">
+      <button class="active" onclick="setLang('he')">עברית</button>
+      <button onclick="setLang('en')">English</button>
+      <button onclick="setLang('ar')">العربية</button>
+    </div>
+  </header>
+
+  <nav class="categories">
+    <a href="#" class="active" data-he="כל המוצרים" data-en="All Products" data-ar="كل المنتجات">כל המוצרים</a>
+    <a href="#" data-he="טכנולוגיית ריח" data-en="Scent Technology" data-ar="تقنية الروائح">טכנולוגיית ריח</a>
+    <a href="#" data-he="אזל מהמלאי" data-en="Out of Stock" data-ar="نفد من المخزون">אזל מהמלאי</a>
+  </nav>
+
+  <main>
+    <div class="products">
+      <div class="product">
+        <div class="img-wrap">
+          <img src="שקופית מס' 2 שבסוף רגינה הסכימה.png" alt="התתרניות" />
+          <div class="img-label">התתרניות</div>
+        </div>
+        <div>
+          <h2 data-he="התתרניות" data-en="Tetraniot" data-ar="التترانيات">התתרניות</h2>
+          <div class="spec" data-he="אוזניות חכמות לאף" data-en="Smart headphones for the nose" data-ar="سماعات ذكية للأنف">אוזניות חכמות לאף</div>
+          <div class="desc" data-he="אוזניות ייעודיות לתתרנים, המולבשות על האף ומאפשרות חוויית ריח ממוקדת ומדויקת." data-en="Dedicated nose-worn headphones for super-smellers, delivering a focused and precise scent experience." data-ar="سماعات مخصصة للأنف لعشاق الروائح، توفر تجربة شم دقيقة ومركزة.">אוזניות ייעודיות לתתרנים, המולבשות על האף ומאפשרות חוויית ריח ממוקדת ומדויקת.</div>
+          <div class="status" data-he="אזל המלאי" data-en="Out of Stock" data-ar="غير متوفر">אזל המלאי</div>
+          <button class="buy-btn" data-he="אזל המלאי" data-en="Out of Stock" data-ar="غير متوفر">אזל המלאי</button>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="img-wrap">
+          <img src="שקופית מס' 2 שבסוף רגינה הסכימה (1).png" alt="הריחפון" />
+          <div class="img-label">הריחפון</div>
+        </div>
+        <div>
+          <h2 data-he="הריחפון" data-en="Rihfon" data-ar="الريحفون">הריחפון</h2>
+          <div class="spec" data-he="מכשיר ריח חכם לטלפון (ללא מסך)" data-en="Smart scent device for mobile (screenless)" data-ar="جهاز روائح ذكي للهاتف (بدون شاشة)">מכשיר ריח חכם לטלפון (ללא מסך)</div>
+          <div class="desc" data-he="מכשיר חדשני ללא מסך, המתחבר לטלפון ומאפשר להריח תכנים דיגיטליים כמו תמונות וסרטונים – בלי להגיע פיזית למקום." data-en="A screenless innovative device that connects to your phone and lets you smell digital content such as images and videos – without being physically present." data-ar="جهاز مبتكر بدون شاشة يتصل بالهاتف ويتيح شم محتوى رقمي مثل الصور والفيديوهات دون التواجد في المكان.">מכשיר חדשני ללא מסך, המתחבר לטלפון ומאפשר להריח תכנים דיגיטליים כמו תמונות וסרטונים – בלי להגיע פיזית למקום.</div>
+          <div class="status" data-he="אזל המלאי" data-en="Out of Stock" data-ar="غير متوفر">אזל המלאי</div>
+          <button class="buy-btn" data-he="אזל המלאי" data-en="Out of Stock" data-ar="غير متوفر">אזל המלאי</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footerText">החנות פועלת במצב תצוגה בלבד. אין אפשרות לרכישה.</footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'en') ? 'ltr' : 'rtl';
+
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+
+      const titles = {
+        he: 'עידו ותמיר™ store',
+        en: 'Ido & Tamir™ store',
+        ar: 'متجر عيدو وتمير™'
+      };
+      const footer = {
+        he: 'החנות פועלת במצב תצוגה בלבד. אין אפשרות לרכישה.',
+        en: 'This store is in showcase mode only. Purchasing is currently unavailable.',
+        ar: 'هذا المتجر للعرض فقط. الشراء غير متاح حالياً.'
+      };
+
+      document.getElementById('title').textContent = titles[lang];
+      document.getElementById('footerText').textContent = footer[lang];
+
+      document.querySelectorAll('.lang-switcher button').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
